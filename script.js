@@ -2,6 +2,7 @@
   'use strict';
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
   const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { localStorage.setItem(key, value); } catch {} } };
   let lang = storage.get('language') === 'zh' ? 'zh' : 'en';
   let filter = 'selected';
@@ -11,6 +12,12 @@
     security: { en: ['SOFTWARE SECURITY & PRIVACY', 'Security you can reason about.', 'Detecting compliance violations, analyzing side channels, and making the behavior of complex software easier to audit.'], zh: ['软件安全与隐私', '让安全建立在推理之上。', '识别软件合规问题、分析侧信道风险，让复杂软件的行为更易理解、审查与验证。'], labels: ['privacy', 'analysis', 'assurance'] },
     ai: { en: ['TRUSTWORTHY AI FOR SOFTWARE ENGINEERING', 'More capable. More accountable.', 'Studying LLM-assisted development, automated program repair, and the provenance of AI-generated code.'], zh: ['面向软件工程的可信人工智能', '更强大的能力，更清晰的责任。', '探索大语言模型辅助开发、自动化程序修复，以及 AI 生成代码的来源与可问责机制。'], labels: ['agents', 'provenance', 'accountability'] }
   };
+  const topicWorks = {
+    analysis: ['racecert', 'constantguard'],
+    security: ['spectra-ndss', 'gdprbench'],
+    ai: ['whowrotethispatch', 'msesta']
+  };
+  const topicWorkNames = { racecert: 'RaceCert', constantguard: 'ConstantGuard', 'spectra-ndss': 'SPECTRA', gdprbench: 'GDPRBench', whowrotethispatch: 'Who Wrote This Patch?', msesta: 'MSESTA' };
   const render = () => window.renderPublications?.(lang, filter, $('#publication-search').value);
   function selectTopic(next) {
     topic = next;
@@ -23,6 +30,15 @@
     $$('.orbit-label').forEach((el, i) => { el.textContent = topics[topic].labels[i]; });
     $('.stage-index').textContent = `0${Object.keys(topics).indexOf(topic) + 1} / 03`;
     $$('[data-topic]').forEach(button => { const active = button.dataset.topic === topic; button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; });
+    const works = $('#topic-works');
+    if (works) {
+      works.innerHTML = topicWorks[topic].map(id => {
+        const work = window.publications?.find(item => item.id === id);
+        if (!work) return '';
+        const kind = work.kind?.[lang] ?? work.kind?.en ?? '';
+        return `<a class="topic-work-link" href="#work-${escapeHTML(id)}" data-work="${escapeHTML(id)}" title="${escapeHTML(work.title)}"><span class="topic-work-title">${escapeHTML(topicWorkNames[id] ?? work.title)}</span><span class="topic-work-kind">${escapeHTML(kind)} <span aria-hidden="true">↗</span></span></a>`;
+      }).join('');
+    }
   }
   function closeMenu(restoreFocus = false) {
     $('#site-nav').classList.remove('open');
@@ -71,11 +87,35 @@
   $$('[data-filter]').forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
   $('#publication-search').addEventListener('input', () => { if ($('#publication-search').value.trim() && filter === 'selected') setFilter('all'); else render(); });
   $('#all-work').addEventListener('click', () => { setFilter('all'); $('[data-filter="all"]').focus({ preventScroll: true }); });
+  function revealWork(id, updateHash = true) {
+    if (!window.publications?.some(item => item.id === id)) return;
+    $('#publication-search').value = '';
+    setFilter('all');
+    const work = document.getElementById(`work-${id}`);
+    if (!work) return;
+    work.focus({ preventScroll: true });
+    work.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (updateHash) {
+      try { history.replaceState(null, '', `#work-${id}`); } catch {}
+    }
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-work]');
+    if (!link) return;
+    event.preventDefault();
+    revealWork(link.dataset.work);
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#work-')) revealWork(location.hash.slice(6), false);
+  });
   let copyTimer;
   $('#copy-email').addEventListener('click', async () => {
     clearTimeout(copyTimer);
     try {
-      await navigator.clipboard.writeText('seventeen17510@gmail.com');
+      const mailto = $('.email-link').getAttribute('href') ?? '';
+      const email = decodeURIComponent(mailto.replace(/^mailto:/i, '').split('?')[0]);
+      if (!/^mailto:/i.test(mailto) || !email) throw new Error('Email link unavailable');
+      await navigator.clipboard.writeText(email);
       $('#copy-email span').textContent = lang === 'zh' ? '已复制' : 'Copied';
       $('#copy-status').textContent = lang === 'zh' ? '邮箱已复制到剪贴板' : 'Email copied to clipboard';
     } catch {
@@ -95,5 +135,7 @@
     $$('main section[id]').forEach(section => observer.observe(section));
   }
   applyLanguage();
+  if (location.hash.startsWith('#work-')) revealWork(location.hash.slice(6), false);
 })();
+
 

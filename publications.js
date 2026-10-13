@@ -8,6 +8,11 @@ window.publications = [
       "zh": "MobiCom · 演示赛道"
     },
     "title": "RaceCert: Exact Certificates for Two-Path Races",
+    "id": "racecert",
+    "summary": {
+      "en": "Led the development of exact two-path timing certificates under declared uncertainty bounds, with constructive witnesses and two independent verifiers.",
+      "zh": "主导开发在声明不确定性边界下的双路径时序精确证书，提供构造性见证与两个独立验证器。"
+    },
     "authors": null,
     "role": {
       "en": "First author",
@@ -27,6 +32,7 @@ window.publications = [
       "zh": "SPLASH/ISSTA 海报"
     },
     "title": "SentryLine: Reviewable Capability Traces for CPython Plugin Hosts",
+    "id": "sentryline",
     "authors": "Haoyi Zhang, Huaijin Ran",
     "venue": {
       "en": "SPLASH/ISSTA 2026 Posters · Accepted",
@@ -54,10 +60,16 @@ window.publications = [
       "zh": "期刊论文"
     },
     "title": "MSESTA: Multi-Scale Evolving Spatial-Temporal Attention for Long-Term Traffic Prediction",
+    "id": "msesta",
+    "summary": {
+      "en": "Introduced a memory-efficient multi-scale attention architecture for long-horizon traffic prediction.",
+      "zh": "提出内存高效的多尺度注意力架构，用于长时域交通预测。"
+    },
+    "role": { "en": "First author", "zh": "第一作者" },
     "authors": "Huaijin Ran, Haoyi Zhang",
     "venue": {
-      "en": "Neural Networks · online 2026; Volume 205 (2027) · Article 109361",
-      "zh": "Neural Networks · 2026 年在线发表；第 205 卷（2027）· 文章 109361"
+      "en": "Neural Networks · online July 2026; Volume 205, Part A (2027) · Article 109361",
+      "zh": "Neural Networks · 2026 年 7 月在线发表；第 205 卷 Part A（2027）· 文章 109361"
     },
     "links": [
       {
@@ -77,10 +89,16 @@ window.publications = [
       "zh": "FSE · 前瞻观点"
     },
     "title": "Who Wrote This Patch? Toward Accountable Automated Program Repair",
+    "id": "whowrotethispatch",
+    "summary": {
+      "en": "Proposed behavioral signatures for accountable provenance analysis of LLM-generated program repairs.",
+      "zh": "提出行为签名，为大语言模型生成的程序修复提供可问责的来源分析。"
+    },
+    "role": { "en": "First author", "zh": "第一作者" },
     "authors": "Huaijin Ran, Haoyi Zhang, Kisub Kim, Xunzhu Tang",
     "venue": {
-      "en": "ACM FSE 2026 · Ideas, Visions and Reflections · pp. 1182–1186",
-      "zh": "ACM FSE 2026 · Ideas, Visions and Reflections · 第 1182–1186 页"
+      "en": "ACM FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186",
+      "zh": "ACM FSE Companion 2026 · Ideas, Visions and Reflections · 第 1182–1186 页"
     },
     "links": [
       {
@@ -107,10 +125,12 @@ window.publications = [
       "zh": "FSE · 前瞻观点"
     },
     "title": "The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors",
+    "id": "watermarkparadox",
+    "role": { "en": "Second author", "zh": "第二作者" },
     "authors": "Haoyi Zhang, Huaijin Ran, Kisub Kim, Xunzhu Tang",
     "venue": {
-      "en": "ACM FSE 2026 · Ideas, Visions and Reflections · pp. 1187–1191",
-      "zh": "ACM FSE 2026 · Ideas, Visions and Reflections · 第 1187–1191 页"
+      "en": "ACM FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191",
+      "zh": "ACM FSE Companion 2026 · Ideas, Visions and Reflections · 第 1187–1191 页"
     },
     "links": [
       {
@@ -137,10 +157,16 @@ window.publications = [
       "zh": "FSE · 海报赛道"
     },
     "title": "ConstantGuard: Lattice-Based Taint Analysis for Timing Side-Channel Risk Detection in C Code",
+    "id": "constantguard",
+    "summary": {
+      "en": "Built a lattice-based static analyzer for timing side-channel risk detection in C.",
+      "zh": "构建基于格的静态分析器，识别 C 代码中的时序侧信道风险。"
+    },
+    "role": { "en": "Second author", "zh": "第二作者" },
     "authors": "Haoyi Zhang, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang",
     "venue": {
-      "en": "ACM FSE Companion 2026 · two-page proceedings paper · pp. 1396–1397",
-      "zh": "ACM FSE Companion 2026 · 两页论文 · 第 1396–1397 页"
+      "en": "ACM FSE Companion 2026 · Poster extended abstract · pp. 1396–1397",
+      "zh": "ACM FSE Companion 2026 · 海报扩展摘要 · 第 1396–1397 页"
     },
     "links": [
       {
@@ -167,10 +193,12 @@ window.publications = [
       "zh": "FSE · 海报赛道"
     },
     "title": "WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly",
+    "id": "wasmcert",
+    "role": { "en": "Third author", "zh": "第三作者" },
     "authors": "Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang",
     "venue": {
-      "en": "ACM FSE Companion 2026 · two-page proceedings paper · pp. 1398–1399",
-      "zh": "ACM FSE Companion 2026 · 两页论文 · 第 1398–1399 页"
+      "en": "ACM FSE Companion 2026 · Poster extended abstract · pp. 1398–1399",
+      "zh": "ACM FSE Companion 2026 · 海报扩展摘要 · 第 1398–1399 页"
     },
     "links": [
       {
@@ -197,10 +225,12 @@ window.publications = [
       "zh": "FSE · 海报赛道"
     },
     "title": "SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference",
+    "id": "spectra-fse",
+    "role": { "en": "Third author", "zh": "第三作者" },
     "authors": "Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang",
     "venue": {
-      "en": "ACM FSE Companion 2026 · two-page proceedings paper · pp. 1402–1403",
-      "zh": "ACM FSE Companion 2026 · 两页论文 · 第 1402–1403 页"
+      "en": "ACM FSE Companion 2026 · Poster extended abstract · pp. 1402–1403",
+      "zh": "ACM FSE Companion 2026 · 海报扩展摘要 · 第 1402–1403 页"
     },
     "links": [
       {
@@ -227,10 +257,11 @@ window.publications = [
       "zh": "ICSE 海报"
     },
     "title": "Exploring Large Language Models for Compliance Violation Detection in Android Apps",
+    "id": "icse-compliance",
     "authors": "Huaijin Ran, Haoyi Zhang, Xunzhu Tang",
     "venue": {
-      "en": "Invited · ICSE 2026 Posters Track",
-      "zh": "受邀 · ICSE 2026 海报赛道"
+      "en": "ICSE Companion 2026 · Invited poster extended abstract",
+      "zh": "ICSE Companion 2026 · 受邀海报扩展摘要"
     },
     "role": {
       "en": "First author",
@@ -239,10 +270,14 @@ window.publications = [
     "links": [
       {
         "label": {
-          "en": "Conference profile",
-          "zh": "会议档案"
+          "en": "DOI",
+          "zh": "DOI"
         },
-        "href": "https://conf.researchr.org/profile/icse-2026/huaijinran"
+        "href": "https://doi.org/10.1145/3774748.3795659"
+      },
+      {
+        "label": { "en": "Conference", "zh": "会议页面" },
+        "href": "https://conf.researchr.org/track/icse-2026/icse-2026-posters/"
       }
     ]
   },
@@ -254,6 +289,11 @@ window.publications = [
       "zh": "NDSS 海报"
     },
     "title": "SPECTRA: Smart Contract Specification Inference via Abstract Interpretation",
+    "id": "spectra-ndss",
+    "summary": {
+      "en": "Inferred Hoare-style specifications through an eight-domain product lattice and analyzed 100 production contracts.",
+      "zh": "通过八域积格推断 Hoare 风格规格，并分析 100 个生产环境智能合约。"
+    },
     "authors": "Haoyi Zhang, Huaijin Ran, Xunzhu Tang",
     "venue": {
       "en": "NDSS Symposium 2026 · Accepted Poster",
@@ -288,10 +328,16 @@ window.publications = [
       "zh": "预印本 · 基准"
     },
     "title": "GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android",
+    "id": "gdprbench",
+    "summary": {
+      "en": "Released 1,951 annotated violations from 15 Android repositories spanning 23 GDPR articles and multiple granularities.",
+      "zh": "发布来自 15 个 Android 仓库的 1,951 条违规标注，覆盖 23 项 GDPR 条款与多个分析粒度。"
+    },
+    "role": { "en": "First author", "zh": "第一作者" },
     "authors": "Huaijin Ran, Haoyi Zhang, Xunzhu Tang",
     "venue": {
-      "en": "Major revision · ACM TOSEM · arXiv:2511.00619",
-      "zh": "大修 · ACM TOSEM · arXiv:2511.00619"
+      "en": "Major revision · Unpublished manuscript · arXiv:2511.00619",
+      "zh": "大修 · 未发表手稿 · arXiv:2511.00619"
     },
     "links": [
       {
@@ -318,6 +364,8 @@ window.publications = [
       "zh": "预印本"
     },
     "title": "Can Large Language Models Detect Real-World Android Software Compliance Violations?",
+    "id": "complibench",
+    "role": { "en": "Second author", "zh": "第二作者" },
     "authors": "Haoyi Zhang, Huaijin Ran, Xunzhu Tang",
     "venue": {
       "en": "arXiv:2511.00624",
@@ -348,10 +396,12 @@ window.publications = [
       "zh": "未发表手稿"
     },
     "title": "Intelligent Agents for Software Engineering: A Systematic Literature Review",
+    "id": "agent4se-slr",
+    "role": { "en": "Second author", "zh": "第二作者" },
     "authors": "Haoyi Zhang, Huaijin Ran, Xunzhu Tang",
     "venue": {
-      "en": "Major revision · ACM TOSEM · Author manuscript",
-      "zh": "大修 · ACM TOSEM · 作者手稿"
+      "en": "Major revision · Unpublished manuscript",
+      "zh": "大修 · 未发表手稿"
     },
     "links": [
       {
@@ -378,6 +428,7 @@ window.publications = [
       "zh": "会议论文"
     },
     "title": "TriMedLM: Advancing Three-Dimensional Medical Image Analysis with Multi-Modal LLM",
+    "id": "trimedlm",
     "authors": "LinYuan Chen, Xingjian Han, Siyuan Lin, Huafeng Mai, Huaijin Ran",
     "venue": {
       "en": "IEEE BIBM 2024 · pp. 4505–4512",
@@ -405,6 +456,7 @@ window.publications = [
       "zh": "会议论文"
     },
     "title": "Dual-Stream Neural Architecture for Integrative Analysis of Large Multimodal Model in Mood Disorder Classification",
+    "id": "dualstream-mri",
     "authors": "Tingsong Huang, Xianglong Li, Hedong Wang, Han Yu, Ziyang Zhang, Huaijin Ran",
     "venue": {
       "en": "IEEE BIBM 2024 · pp. 4545–4552",
@@ -428,18 +480,19 @@ window.publications = [
     "year": "2026",
     "type": "manuscript",
     "kind": {
-      "en": "Submitted manuscript",
-      "zh": "投稿手稿"
+      "en": "Working paper",
+      "zh": "研究手稿"
     },
     "title": "One Weakening, Many Clients: Contract-Scoped Synthesis of Atomic Memory Orders",
+    "id": "atomic-orders",
     "authors": null,
     "role": {
       "en": "First author",
       "zh": "第一作者"
     },
     "venue": {
-      "en": "Submitted to PPoPP 2027 · Full paper · Decision pending",
-      "zh": "已投稿 PPoPP 2027 · Full paper · 等待评审结果"
+      "en": "Working paper · Not yet published",
+      "zh": "研究手稿 · 尚未发表"
     },
     "links": []
   },
@@ -447,18 +500,19 @@ window.publications = [
     "year": "2026",
     "type": "manuscript",
     "kind": {
-      "en": "Submitted manuscript",
-      "zh": "投稿手稿"
+      "en": "Working paper",
+      "zh": "研究手稿"
     },
     "title": "Conflict Frontiers for Independent Parallel-Loop Schedule Validation",
+    "id": "conflict-frontiers",
     "authors": null,
     "role": {
       "en": "Second author",
       "zh": "第二作者"
     },
     "venue": {
-      "en": "Submitted to PPoPP 2027 · Full paper · Decision pending",
-      "zh": "已投稿 PPoPP 2027 · Full paper · 等待评审结果"
+      "en": "Working paper · Not yet published",
+      "zh": "研究手稿 · 尚未发表"
     },
     "links": []
   },
@@ -466,18 +520,19 @@ window.publications = [
     "year": "2026",
     "type": "manuscript",
     "kind": {
-      "en": "Submitted manuscript",
-      "zh": "投稿手稿"
+      "en": "Working paper",
+      "zh": "研究手稿"
     },
     "title": "When Compiler Requests Collapse: Distinguishable Outcomes in Parallel-Code Optimization",
+    "id": "compiler-outcomes",
     "authors": null,
     "role": {
       "en": "Second author",
       "zh": "第二作者"
     },
     "venue": {
-      "en": "Submitted to PPoPP 2027 · Full paper · Decision pending",
-      "zh": "已投稿 PPoPP 2027 · Full paper · 等待评审结果"
+      "en": "Working paper · Not yet published",
+      "zh": "研究手稿 · 尚未发表"
     },
     "links": []
   },
@@ -489,14 +544,75 @@ window.publications = [
       "zh": "评审中手稿"
     },
     "title": "MMSA: Mamba Based on Multi-Scale Attention for Traffic Flow Prediction",
+    "id": "mmsa",
     "authors": null,
     "role": {
       "en": "Co-first author",
       "zh": "共同第一作者"
     },
     "venue": {
-      "en": "Under review · Neural Networks",
-      "zh": "评审中 · Neural Networks"
+      "en": "Under review · Unpublished manuscript",
+      "zh": "评审中 · 未发表手稿"
+    },
+    "links": []
+  },
+  {
+    "id": "common-knowledge-safety",
+    "year": "2026",
+    "type": "manuscript",
+    "kind": { "en": "Working paper", "zh": "研究手稿" },
+    "title": "Common-Knowledge Safety from Compositional Invariants: Exact Closure and Counterexample-Guided Repair",
+    "authors": null,
+    "role": { "en": "Co-first author", "zh": "共同第一作者" },
+    "venue": { "en": "Working paper · Not yet published", "zh": "研究手稿 · 尚未发表" },
+    "summary": {
+      "en": "Certified common-knowledge safety from supplied invariants and synthesized minimum-cost static repairs over finite edge-separable menus.",
+      "zh": "从给定不变量认证共同知识安全性，并在有限的边可分离修复选项中合成最低成本的静态修复。"
+    },
+    "links": []
+  },
+  {
+    "id": "proof-carrying-junction-trees",
+    "year": "2026",
+    "type": "manuscript",
+    "kind": { "en": "Working paper", "zh": "研究手稿" },
+    "title": "Proof-Carrying Junction Trees: Local Certificates for Exact DCOP Optimality",
+    "authors": null,
+    "role": { "en": "Co-first author", "zh": "共同第一作者" },
+    "venue": { "en": "Working paper · Not yet published", "zh": "研究手稿 · 尚未发表" },
+    "summary": {
+      "en": "Developed solver-independent local certificates of global optimality for finite tabular distributed constraint optimization.",
+      "zh": "为有限表格形式的分布式约束优化开发不依赖求解器的局部证书，以认证全局最优性。"
+    },
+    "links": []
+  },
+  {
+    "id": "robust-path-certificates",
+    "year": "2026",
+    "type": "manuscript",
+    "kind": { "en": "Working paper", "zh": "研究手稿" },
+    "title": "Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty",
+    "authors": null,
+    "role": { "en": "Co-first author", "zh": "共同第一作者" },
+    "venue": { "en": "Working paper · Not yet published", "zh": "研究手稿 · 尚未发表" },
+    "summary": {
+      "en": "Derived exact robustness certificates for fixed paths under interval costs, with a one-scan rational checker.",
+      "zh": "推导区间成本下固定路径的精确鲁棒性证书，并实现单次扫描的有理数检查器。"
+    },
+    "links": []
+  },
+  {
+    "id": "schedule-dependency-distance",
+    "year": "2026",
+    "type": "manuscript",
+    "kind": { "en": "Working paper", "zh": "研究手稿" },
+    "title": "Schedule Distance Is Not Dependency Distance: A Tight Hasse Basis for Concurrency Testing",
+    "authors": null,
+    "role": { "en": "Second author", "zh": "第二作者" },
+    "venue": { "en": "Working paper · Not yet published", "zh": "研究手稿 · 尚未发表" },
+    "summary": {
+      "en": "Studies the distinction between schedule distance and dependency distance in systematic concurrency testing.",
+      "zh": "研究系统性并发测试中的调度距离与依赖距离之区别。"
     },
     "links": []
   }
@@ -505,11 +621,8 @@ window.publications = [
 (() => {
   'use strict';
 
-  const selectedTitles = [
-    'Who Wrote This Patch? Toward Accountable Automated Program Repair',
-    'Exploring Large Language Models for Compliance Violation Detection in Android Apps',
-    'GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android',
-    'MSESTA: Multi-Scale Evolving Spatial-Temporal Attention for Long-Term Traffic Prediction'
+  window.selectedPublicationIds = [
+    'racecert', 'constantguard', 'spectra-ndss', 'gdprbench', 'whowrotethispatch', 'msesta'
   ];
 
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -534,18 +647,39 @@ window.publications = [
     }
   };
 
+  window.publicationsHTML = (items, language = 'en') => {
+    const lang = language === 'zh' ? 'zh' : 'en';
+    return items.map((item, index) => {
+      const links = item.links.map((link) => {
+        const href = safeHref(link.href);
+        return href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(localize(link.label, lang))}<span aria-hidden="true"> ↗</span></a>` : '';
+      }).join('');
+      return `<li class="publication-item" id="work-${escapeHTML(item.id)}" tabindex="-1">
+        <span class="pub-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <article class="pub-content">
+          <div class="pub-meta"><span class="pub-kind">${escapeHTML(localize(item.kind, lang))}</span><span class="pub-year">${escapeHTML(item.year)}</span>${item.role ? `<span class="pub-role">${escapeHTML(localize(item.role, lang))}</span>` : ''}</div>
+          <h3>${escapeHTML(item.title)}</h3>
+          ${item.authors ? `<p class="pub-authors">${authorsHTML(item.authors)}</p>` : ''}
+          <p class="pub-venue">${escapeHTML(localize(item.venue, lang))}</p>
+          ${item.summary ? `<p class="pub-summary">${escapeHTML(localize(item.summary, lang))}</p>` : ''}
+          ${links ? `<div class="pub-links">${links}</div>` : ''}
+        </article>
+      </li>`;
+    }).join('');
+  };
+
   window.renderPublications = (language = 'en', filter = 'selected', query = '') => {
     const lang = language === 'zh' ? 'zh' : 'en';
     const list = document.getElementById('publication-list');
     const count = document.getElementById('publication-count');
     const needle = String(query).trim().toLocaleLowerCase();
     const source = filter === 'selected'
-      ? selectedTitles.map((title) => window.publications.find((item) => item.title === title)).filter(Boolean)
+      ? window.selectedPublicationIds.map((id) => window.publications.find((item) => item.id === id)).filter(Boolean)
       : filter === 'all'
         ? window.publications
         : window.publications.filter((item) => item.type === filter);
     const shown = source.filter((item) => !needle || [
-      item.title, item.authors, item.venue.en, item.venue.zh
+      item.title, item.authors, item.venue.en, item.venue.zh, item.summary?.en, item.summary?.zh
     ].join(' ').toLocaleLowerCase().includes(needle));
 
     if (count) {
@@ -562,22 +696,8 @@ window.publications = [
       return shown;
     }
 
-    list.innerHTML = shown.map((item, index) => {
-      const links = item.links.map((link) => {
-        const href = safeHref(link.href);
-        return href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(localize(link.label, lang))}<span aria-hidden="true"> ↗</span></a>` : '';
-      }).join('');
-      return `<li class="publication-item">
-        <span class="pub-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-        <article class="pub-content">
-          <div class="pub-meta"><span class="pub-kind">${escapeHTML(localize(item.kind, lang))}</span><span class="pub-year">${escapeHTML(item.year)}</span>${item.role ? `<span class="pub-role">${escapeHTML(localize(item.role, lang))}</span>` : ''}</div>
-          <h3>${escapeHTML(item.title)}</h3>
-          ${item.authors ? `<p class="pub-authors">${authorsHTML(item.authors)}</p>` : ''}
-          <p class="pub-venue">${escapeHTML(localize(item.venue, lang))}</p>
-          ${links ? `<div class="pub-links">${links}</div>` : ''}
-        </article>
-      </li>`;
-    }).join('');
+    list.innerHTML = window.publicationsHTML(shown, lang);
     return shown;
   };
 })();
+
