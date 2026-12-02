@@ -1,4 +1,4 @@
-# Huaijin Ran — Software, with trust.
+# Huaijin Ran | Computer Science Research
 
 Bilingual academic homepage, built with plain HTML, CSS and JavaScript. No build, package install, external fonts, analytics, or framework required.
 
@@ -11,11 +11,11 @@ Run `python -m http.server 4173` from this folder and open `http://localhost:417
 - `index.html`: page structure and bilingual copy (`data-en` / `data-zh`).
 - `styles.css`: visual system, desktop and mobile layouts, reduced-motion support.
 - `script.js`: language, research tabs, mobile navigation, filtering and email copy.
-- `publications.js`: 23 research records, stable work IDs, bilingual summaries and renderer. Keep venue, track, publication status and author roles precise. Unknown full author lists are omitted rather than inferred. Unpublished work uses neutral public labels, not blind-review submission details.
+- `publications.js`: 15 published or accepted works and three public preprints, stable work IDs, bilingual summaries and renderer. Keep venue, track, publication status and author roles precise. Unknown full author lists are omitted rather than inferred. List publicly accessible preprints separately.
 - `index.html` includes the complete English research list as a static fallback. After editing the research data, regenerate this block to prevent the static and interactive lists from drifting.
 - `Huaijin_Ran_CV.pdf`: updated public-facing CV; the owner's private application CV is maintained separately.
-- `portrait.webp`, `oxford.webp`, `harbour.webp`: optimized versions of the owner's supplied photos. The portrait blends into the layout with CSS masks.
-- `favicon.svg`: custom typographic monogram. Illustrative research geometry and award icon are original CSS/SVG, not university seals.
+- `portrait.webp`, `oxford.webp`, `harbour.webp`: optimized versions of the owner's supplied photos.
+- `favicon.svg`: the site's typographic monogram.
 
 Research tabs support keyboard arrows/Home/End and link to related work. Language preference persists locally. Publication search matches title, author, venue and summary. All core profile content, the complete research list and the CV link remain available without JavaScript; filtering and language switching require it. The email copy button derives its value from the visible contact link.
 

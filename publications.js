@@ -1,28 +1,155 @@
 /* Publication labels follow the supplied CV and the existing publication record. */
 window.publications = [
   {
+    "id": "robust-path-certificates",
+    "year": "2027",
+    "type": "conference",
+    "kind": {
+      "en": "AAAI · Main Technical Track",
+      "zh": "AAAI · 主技术赛道"
+    },
+    "title": "Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty",
+    "authors": "Haoyi Zhang, Huaijin Ran",
+    "role": {
+      "en": "Co-first author",
+      "zh": "共同第一作者"
+    },
+    "venue": {
+      "en": "AAAI 2027 · Accepted",
+      "zh": "AAAI 2027 · 已录用"
+    },
+    "summary": {
+      "en": "An exact certificate bounds how much a chosen path can cost relative to the best path when edge costs vary within intervals.",
+      "zh": "当各条边的成本在给定区间内变化时，用精确证书验证选定路径相对最优路径的最坏成本比。"
+    },
+    "links": []
+  },
+  {
+    "id": "credal-ratios",
+    "year": "2027",
+    "type": "conference",
+    "kind": {
+      "en": "AAAI · Main Technical Track",
+      "zh": "AAAI · 主技术赛道"
+    },
+    "title": "One Extra Coordinate for Exact, Certifiable Credal Ratios",
+    "authors": "Haoyi Zhang, Huaijin Ran",
+    "role": {
+      "en": "Co-first author",
+      "zh": "共同第一作者"
+    },
+    "venue": {
+      "en": "AAAI 2027 · Accepted",
+      "zh": "AAAI 2027 · 已录用"
+    },
+    "links": [],
+    "summary": {
+      "en": "Tracking the evidence probability alongside the inference objective yields exact, checkable bounds on conditional probabilities in credal networks.",
+      "zh": "在可信网络（credal network）中，同时跟踪推断目标与证据概率，求出可独立核验的条件概率界。"
+    }
+  },
+  {
+    "id": "support-mdl",
+    "year": "2027",
+    "type": "conference",
+    "kind": {
+      "en": "EACL · Findings",
+      "zh": "EACL · Findings"
+    },
+    "title": "Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory",
+    "authors": "Haoyi Zhang, Huaijin Ran",
+    "role": {
+      "en": "Corresponding author",
+      "zh": "通讯作者"
+    },
+    "venue": {
+      "en": "Findings of the Association for Computational Linguistics: EACL 2027 · Accepted",
+      "zh": "Findings of the Association for Computational Linguistics: EACL 2027 · 已录用"
+    },
+    "links": [
+      {
+        "label": {
+          "en": "OpenReview",
+          "zh": "OpenReview"
+        },
+        "href": "https://openreview.net/forum?id=hZR1CFBLdv"
+      }
+    ],
+    "summary": {
+      "en": "Shows when a learner can recover a grammar from positive examples and how the choice of encoding and a finite memory window change that result.",
+      "zh": "刻画仅凭正例就能识别目标语法的条件，并分析编码方式和有限记忆窗口如何影响这一结果。"
+    }
+  },
+  {
+    "year": "2027",
+    "type": "journal",
+    "kind": {
+      "en": "Journal article",
+      "zh": "期刊论文"
+    },
+    "title": "MSESTA: Multi-scale evolving spatial-temporal attention for long-term traffic prediction",
+    "id": "msesta",
+    "summary": {
+      "en": "Introduced a memory-efficient multi-scale attention architecture for long-horizon traffic prediction.",
+      "zh": "提出内存高效的多尺度注意力架构，用于长时域交通预测。"
+    },
+    "role": {
+      "en": "First and corresponding author",
+      "zh": "第一作者兼通讯作者"
+    },
+    "authors": "Huaijin Ran, Haoyi Zhang",
+    "venue": {
+      "en": "Neural Networks · Vol. 205, Part A, article 109361 · Published online 9 July 2026",
+      "zh": "Neural Networks · 第 205 卷 A 辑，文章 109361 · 2026 年 7 月 9 日在线发表"
+    },
+    "links": [
+      {
+        "label": {
+          "en": "DOI",
+          "zh": "DOI"
+        },
+        "href": "https://doi.org/10.1016/j.neunet.2026.109361"
+      }
+    ]
+  },
+  {
     "year": "2026",
     "type": "demo",
     "kind": {
       "en": "MobiCom · Demos",
       "zh": "MobiCom · 演示赛道"
     },
-    "title": "RaceCert: Exact Certificates for Two-Path Races",
+    "title": "Demo: RaceCert: Exact Certificates for Two-Path Races",
     "id": "racecert",
     "summary": {
-      "en": "Led the development of exact two-path timing certificates under declared uncertainty bounds, with constructive witnesses and two independent verifiers.",
-      "zh": "主导开发在声明不确定性边界下的双路径时序精确证书，提供构造性见证与两个独立验证器。"
+      "en": "Checks whether the timing evidence favors one path, puts both within a chosen margin, or permits several outcomes.",
+      "zh": "在时钟和时间戳存在误差时，验证一条路径是否更快、两者耗时是否在设定的容差内，或观测结果是否仍允许多种解释。"
     },
-    "authors": null,
+    "authors": "Huaijin Ran, Haoyi Zhang",
     "role": {
       "en": "First author",
       "zh": "第一作者"
     },
     "venue": {
-      "en": "Accepted · ACM MobiCom 2026 Demos",
-      "zh": "已接收 · ACM MobiCom 2026 演示赛道"
+      "en": "ACM MobiCom 2026 · Demos · pp. 1843–1845",
+      "zh": "ACM MobiCom 2026 · 演示赛道 · 第 1843–1845 页"
     },
-    "links": []
+    "links": [
+      {
+        "label": {
+          "en": "DOI",
+          "zh": "DOI"
+        },
+        "href": "https://doi.org/10.1145/3795866.3848465"
+      },
+      {
+        "label": {
+          "en": "Demo program",
+          "zh": "演示名单"
+        },
+        "href": "https://www.sigmobile.org/mobicom/2026/accepted_demos.html"
+      }
+    ]
   },
   {
     "year": "2026",
@@ -35,41 +162,12 @@ window.publications = [
     "id": "sentryline",
     "authors": "Haoyi Zhang, Huaijin Ran",
     "venue": {
-      "en": "SPLASH/ISSTA 2026 Posters · Accepted",
-      "zh": "SPLASH/ISSTA 2026 海报赛道 · 已接收"
+      "en": "SPLASH Companion 2026 · Joint SPLASH/ISSTA Posters · pp. 241–243",
+      "zh": "SPLASH Companion 2026 · SPLASH/ISSTA 联合海报 · 第 241–243 页"
     },
     "role": {
-      "en": "Second author",
-      "zh": "第二作者"
-    },
-    "links": [
-      {
-        "label": {
-          "en": "Conference",
-          "zh": "会议页面"
-        },
-        "href": "https://conf.researchr.org/track/issta-2026/splash-issta-2026-posters"
-      }
-    ]
-  },
-  {
-    "year": "2026",
-    "type": "journal",
-    "kind": {
-      "en": "Journal article",
-      "zh": "期刊论文"
-    },
-    "title": "MSESTA: Multi-Scale Evolving Spatial-Temporal Attention for Long-Term Traffic Prediction",
-    "id": "msesta",
-    "summary": {
-      "en": "Introduced a memory-efficient multi-scale attention architecture for long-horizon traffic prediction.",
-      "zh": "提出内存高效的多尺度注意力架构，用于长时域交通预测。"
-    },
-    "role": { "en": "First author", "zh": "第一作者" },
-    "authors": "Huaijin Ran, Haoyi Zhang",
-    "venue": {
-      "en": "Neural Networks · online July 2026; Volume 205, Part A (2027) · Article 109361",
-      "zh": "Neural Networks · 2026 年 7 月在线发表；第 205 卷 Part A（2027）· 文章 109361"
+      "en": "Corresponding author",
+      "zh": "通讯作者"
     },
     "links": [
       {
@@ -77,7 +175,14 @@ window.publications = [
           "en": "DOI",
           "zh": "DOI"
         },
-        "href": "https://doi.org/10.1016/j.neunet.2026.109361"
+        "href": "https://doi.org/10.1145/3837729.3839591"
+      },
+      {
+        "label": {
+          "en": "Poster track",
+          "zh": "海报赛道"
+        },
+        "href": "https://conf.researchr.org/track/issta-2026/splash-issta-2026-posters"
       }
     ]
   },
@@ -94,7 +199,10 @@ window.publications = [
       "en": "Proposed behavioral signatures for accountable provenance analysis of LLM-generated program repairs.",
       "zh": "提出行为签名，为大语言模型生成的程序修复提供可问责的来源分析。"
     },
-    "role": { "en": "First author", "zh": "第一作者" },
+    "role": {
+      "en": "Co-first author",
+      "zh": "共同第一作者"
+    },
     "authors": "Huaijin Ran, Haoyi Zhang, Kisub Kim, Xunzhu Tang",
     "venue": {
       "en": "ACM FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186",
@@ -126,7 +234,10 @@ window.publications = [
     },
     "title": "The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors",
     "id": "watermarkparadox",
-    "role": { "en": "Second author", "zh": "第二作者" },
+    "role": {
+      "en": "Second author",
+      "zh": "第二作者"
+    },
     "authors": "Haoyi Zhang, Huaijin Ran, Kisub Kim, Xunzhu Tang",
     "venue": {
       "en": "ACM FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191",
@@ -162,7 +273,10 @@ window.publications = [
       "en": "Built a lattice-based static analyzer for timing side-channel risk detection in C.",
       "zh": "构建基于格的静态分析器，识别 C 代码中的时序侧信道风险。"
     },
-    "role": { "en": "Second author", "zh": "第二作者" },
+    "role": {
+      "en": "Second author",
+      "zh": "第二作者"
+    },
     "authors": "Haoyi Zhang, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang",
     "venue": {
       "en": "ACM FSE Companion 2026 · Poster extended abstract · pp. 1396–1397",
@@ -194,7 +308,10 @@ window.publications = [
     },
     "title": "WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly",
     "id": "wasmcert",
-    "role": { "en": "Third author", "zh": "第三作者" },
+    "role": {
+      "en": "Third author",
+      "zh": "第三作者"
+    },
     "authors": "Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang",
     "venue": {
       "en": "ACM FSE Companion 2026 · Poster extended abstract · pp. 1398–1399",
@@ -226,7 +343,10 @@ window.publications = [
     },
     "title": "SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference",
     "id": "spectra-fse",
-    "role": { "en": "Third author", "zh": "第三作者" },
+    "role": {
+      "en": "Third author",
+      "zh": "第三作者"
+    },
     "authors": "Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang",
     "venue": {
       "en": "ACM FSE Companion 2026 · Poster extended abstract · pp. 1402–1403",
@@ -260,8 +380,8 @@ window.publications = [
     "id": "icse-compliance",
     "authors": "Huaijin Ran, Haoyi Zhang, Xunzhu Tang",
     "venue": {
-      "en": "ICSE Companion 2026 · Invited poster extended abstract",
-      "zh": "ICSE Companion 2026 · 受邀海报扩展摘要"
+      "en": "ICSE Companion 2026 · Invited poster extended abstract · pp. 417–418",
+      "zh": "ICSE Companion 2026 · 受邀海报扩展摘要 · 第 417–418 页"
     },
     "role": {
       "en": "First author",
@@ -276,7 +396,10 @@ window.publications = [
         "href": "https://doi.org/10.1145/3774748.3795659"
       },
       {
-        "label": { "en": "Conference", "zh": "会议页面" },
+        "label": {
+          "en": "Conference",
+          "zh": "会议页面"
+        },
         "href": "https://conf.researchr.org/track/icse-2026/icse-2026-posters/"
       }
     ]
@@ -300,8 +423,8 @@ window.publications = [
       "zh": "NDSS Symposium 2026 · 入选海报"
     },
     "role": {
-      "en": "Co-first author",
-      "zh": "共同第一作者"
+      "en": "Second author",
+      "zh": "第二作者"
     },
     "links": [
       {
@@ -324,8 +447,8 @@ window.publications = [
     "year": "2025",
     "type": "preprint",
     "kind": {
-      "en": "Preprint · benchmark",
-      "zh": "预印本 · 基准"
+      "en": "Preprint",
+      "zh": "预印本"
     },
     "title": "GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android",
     "id": "gdprbench",
@@ -333,11 +456,14 @@ window.publications = [
       "en": "Released 1,951 annotated violations from 15 Android repositories spanning 23 GDPR articles and multiple granularities.",
       "zh": "发布来自 15 个 Android 仓库的 1,951 条违规标注，覆盖 23 项 GDPR 条款与多个分析粒度。"
     },
-    "role": { "en": "First author", "zh": "第一作者" },
+    "role": {
+      "en": "Co-first author",
+      "zh": "共同第一作者"
+    },
     "authors": "Huaijin Ran, Haoyi Zhang, Xunzhu Tang",
     "venue": {
-      "en": "Major revision · Unpublished manuscript · arXiv:2511.00619",
-      "zh": "大修 · 未发表手稿 · arXiv:2511.00619"
+      "en": "arXiv:2511.00619",
+      "zh": "arXiv:2511.00619"
     },
     "links": [
       {
@@ -365,7 +491,10 @@ window.publications = [
     },
     "title": "Can Large Language Models Detect Real-World Android Software Compliance Violations?",
     "id": "complibench",
-    "role": { "en": "Second author", "zh": "第二作者" },
+    "role": {
+      "en": "Second author",
+      "zh": "第二作者"
+    },
     "authors": "Haoyi Zhang, Huaijin Ran, Xunzhu Tang",
     "venue": {
       "en": "arXiv:2511.00624",
@@ -392,16 +521,19 @@ window.publications = [
     "year": "2025",
     "type": "preprint",
     "kind": {
-      "en": "Unpublished manuscript",
-      "zh": "未发表手稿"
+      "en": "Preprint",
+      "zh": "预印本"
     },
     "title": "Intelligent Agents for Software Engineering: A Systematic Literature Review",
     "id": "agent4se-slr",
-    "role": { "en": "Second author", "zh": "第二作者" },
+    "role": {
+      "en": "Second author",
+      "zh": "第二作者"
+    },
     "authors": "Haoyi Zhang, Huaijin Ran, Xunzhu Tang",
     "venue": {
-      "en": "Major revision · Unpublished manuscript",
-      "zh": "大修 · 未发表手稿"
+      "en": "Public preprint",
+      "zh": "公开预印本"
     },
     "links": [
       {
@@ -475,146 +607,6 @@ window.publications = [
       "en": "Corresponding author",
       "zh": "通讯作者"
     }
-  },
-  {
-    "year": "2026",
-    "type": "manuscript",
-    "kind": {
-      "en": "Working paper",
-      "zh": "研究手稿"
-    },
-    "title": "One Weakening, Many Clients: Contract-Scoped Synthesis of Atomic Memory Orders",
-    "id": "atomic-orders",
-    "authors": null,
-    "role": {
-      "en": "First author",
-      "zh": "第一作者"
-    },
-    "venue": {
-      "en": "Working paper · Not yet published",
-      "zh": "研究手稿 · 尚未发表"
-    },
-    "links": []
-  },
-  {
-    "year": "2026",
-    "type": "manuscript",
-    "kind": {
-      "en": "Working paper",
-      "zh": "研究手稿"
-    },
-    "title": "Conflict Frontiers for Independent Parallel-Loop Schedule Validation",
-    "id": "conflict-frontiers",
-    "authors": null,
-    "role": {
-      "en": "Second author",
-      "zh": "第二作者"
-    },
-    "venue": {
-      "en": "Working paper · Not yet published",
-      "zh": "研究手稿 · 尚未发表"
-    },
-    "links": []
-  },
-  {
-    "year": "2026",
-    "type": "manuscript",
-    "kind": {
-      "en": "Working paper",
-      "zh": "研究手稿"
-    },
-    "title": "When Compiler Requests Collapse: Distinguishable Outcomes in Parallel-Code Optimization",
-    "id": "compiler-outcomes",
-    "authors": null,
-    "role": {
-      "en": "Second author",
-      "zh": "第二作者"
-    },
-    "venue": {
-      "en": "Working paper · Not yet published",
-      "zh": "研究手稿 · 尚未发表"
-    },
-    "links": []
-  },
-  {
-    "year": "2025",
-    "type": "manuscript",
-    "kind": {
-      "en": "Manuscript under review",
-      "zh": "评审中手稿"
-    },
-    "title": "MMSA: Mamba Based on Multi-Scale Attention for Traffic Flow Prediction",
-    "id": "mmsa",
-    "authors": null,
-    "role": {
-      "en": "Co-first author",
-      "zh": "共同第一作者"
-    },
-    "venue": {
-      "en": "Under review · Unpublished manuscript",
-      "zh": "评审中 · 未发表手稿"
-    },
-    "links": []
-  },
-  {
-    "id": "common-knowledge-safety",
-    "year": "2026",
-    "type": "manuscript",
-    "kind": { "en": "Working paper", "zh": "研究手稿" },
-    "title": "Common-Knowledge Safety from Compositional Invariants: Exact Closure and Counterexample-Guided Repair",
-    "authors": null,
-    "role": { "en": "Co-first author", "zh": "共同第一作者" },
-    "venue": { "en": "Working paper · Not yet published", "zh": "研究手稿 · 尚未发表" },
-    "summary": {
-      "en": "Certified common-knowledge safety from supplied invariants and synthesized minimum-cost static repairs over finite edge-separable menus.",
-      "zh": "从给定不变量认证共同知识安全性，并在有限的边可分离修复选项中合成最低成本的静态修复。"
-    },
-    "links": []
-  },
-  {
-    "id": "proof-carrying-junction-trees",
-    "year": "2026",
-    "type": "manuscript",
-    "kind": { "en": "Working paper", "zh": "研究手稿" },
-    "title": "Proof-Carrying Junction Trees: Local Certificates for Exact DCOP Optimality",
-    "authors": null,
-    "role": { "en": "Co-first author", "zh": "共同第一作者" },
-    "venue": { "en": "Working paper · Not yet published", "zh": "研究手稿 · 尚未发表" },
-    "summary": {
-      "en": "Developed solver-independent local certificates of global optimality for finite tabular distributed constraint optimization.",
-      "zh": "为有限表格形式的分布式约束优化开发不依赖求解器的局部证书，以认证全局最优性。"
-    },
-    "links": []
-  },
-  {
-    "id": "robust-path-certificates",
-    "year": "2026",
-    "type": "manuscript",
-    "kind": { "en": "Working paper", "zh": "研究手稿" },
-    "title": "Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty",
-    "authors": null,
-    "role": { "en": "Co-first author", "zh": "共同第一作者" },
-    "venue": { "en": "Working paper · Not yet published", "zh": "研究手稿 · 尚未发表" },
-    "summary": {
-      "en": "Derived exact robustness certificates for fixed paths under interval costs, with a one-scan rational checker.",
-      "zh": "推导区间成本下固定路径的精确鲁棒性证书，并实现单次扫描的有理数检查器。"
-    },
-    "links": []
-  },
-  {
-    "id": "schedule-dependency-distance",
-    "year": "2026",
-    "type": "manuscript",
-    "kind": { "en": "Working paper", "zh": "研究手稿" },
-    "title": "Schedule Distance Is Not Dependency Distance: A Tight Hasse Basis for Concurrency Testing",
-    "authors": null,
-    "role": { "en": "Second author", "zh": "第二作者" },
-    "venue": { "en": "Working paper · Not yet published", "zh": "研究手稿 · 尚未发表" },
-    "summary": {
-      "en": "Studies the distinction between schedule distance and dependency distance in systematic concurrency testing.",
-      "zh": "研究系统性并发测试中的调度距离与依赖距离之区别。"
-    },
-    "links": []
   }
 ];
 
@@ -622,7 +614,7 @@ window.publications = [
   'use strict';
 
   window.selectedPublicationIds = [
-    'racecert', 'constantguard', 'spectra-ndss', 'gdprbench', 'whowrotethispatch', 'msesta'
+    'robust-path-certificates', 'credal-ratios', 'support-mdl', 'msesta', 'racecert', 'whowrotethispatch'
   ];
 
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -649,15 +641,15 @@ window.publications = [
 
   window.publicationsHTML = (items, language = 'en') => {
     const lang = language === 'zh' ? 'zh' : 'en';
-    return items.map((item, index) => {
+    return items.map((item) => {
       const links = item.links.map((link) => {
         const href = safeHref(link.href);
         return href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(localize(link.label, lang))}<span aria-hidden="true"> ↗</span></a>` : '';
       }).join('');
       return `<li class="publication-item" id="work-${escapeHTML(item.id)}" tabindex="-1">
-        <span class="pub-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <span class="pub-index">${escapeHTML(item.year)}</span>
         <article class="pub-content">
-          <div class="pub-meta"><span class="pub-kind">${escapeHTML(localize(item.kind, lang))}</span><span class="pub-year">${escapeHTML(item.year)}</span>${item.role ? `<span class="pub-role">${escapeHTML(localize(item.role, lang))}</span>` : ''}</div>
+          <div class="pub-meta"><span class="pub-kind">${escapeHTML(localize(item.kind, lang))}</span>${item.role ? `<span class="pub-role">${escapeHTML(localize(item.role, lang))}</span>` : ''}</div>
           <h3>${escapeHTML(item.title)}</h3>
           ${item.authors ? `<p class="pub-authors">${authorsHTML(item.authors)}</p>` : ''}
           <p class="pub-venue">${escapeHTML(localize(item.venue, lang))}</p>
@@ -679,7 +671,8 @@ window.publications = [
         ? window.publications
         : window.publications.filter((item) => item.type === filter);
     const shown = source.filter((item) => !needle || [
-      item.title, item.authors, item.venue.en, item.venue.zh, item.summary?.en, item.summary?.zh
+      item.title, item.authors, item.year, item.kind.en, item.kind.zh, item.role?.en, item.role?.zh,
+      item.venue.en, item.venue.zh, item.summary?.en, item.summary?.zh
     ].join(' ').toLocaleLowerCase().includes(needle));
 
     if (count) {
