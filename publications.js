@@ -11,8 +11,8 @@ window.publications = [
     "title": "Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty",
     "authors": "Haoyi Zhang, Huaijin Ran",
     "role": {
-      "en": "Co-first author",
-      "zh": "共同第一作者"
+      "en": "Co-first and corresponding author",
+      "zh": "共同第一作者兼通讯作者"
     },
     "venue": {
       "en": "AAAI 2027 · Accepted",
@@ -35,8 +35,8 @@ window.publications = [
     "title": "One Extra Coordinate for Exact, Certifiable Credal Ratios",
     "authors": "Haoyi Zhang, Huaijin Ran",
     "role": {
-      "en": "Co-first author",
-      "zh": "共同第一作者"
+      "en": "Co-first and corresponding author",
+      "zh": "共同第一作者兼通讯作者"
     },
     "venue": {
       "en": "AAAI 2027 · Accepted",

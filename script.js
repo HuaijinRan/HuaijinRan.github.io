@@ -83,6 +83,42 @@
     $('#topic-works').replaceChildren(...links);
   }
 
+
+  const certificateDialog = $('#certificate-dialog');
+  const certificateImage = $('#certificate-image');
+  let activeCertificate;
+  function updateCertificate(link) {
+    const title = lang === 'zh' ? link.dataset.titleZh : link.dataset.certificate;
+    $('#certificate-title').textContent = title;
+    $('#certificate-note').textContent = lang === 'zh' ? link.dataset.noteZh : link.dataset.noteEn;
+    certificateImage.alt = lang === 'zh' ? title + '证书' : title + ' certificate';
+    certificateImage.src = link.href;
+    $('#certificate-original').href = link.href;
+  }
+  if (typeof certificateDialog.showModal === 'function') {
+    document.querySelectorAll('a[data-certificate]').forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        activeCertificate = link;
+        updateCertificate(link);
+        certificateDialog.showModal();
+      });
+    });
+    $('#certificate-close').addEventListener('click', () => certificateDialog.close());
+    certificateDialog.addEventListener('click', event => {
+      if (event.target !== certificateDialog) return;
+      const rect = certificateDialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) certificateDialog.close();
+    });
+    certificateDialog.addEventListener('close', () => {
+      certificateImage.removeAttribute('src');
+      activeCertificate?.focus({ preventScroll: true });
+      activeCertificate = null;
+    });
+  }
+
   function setMenu(open, returnFocus = false) {
     nav.classList.toggle('open', open);
     menuButton.setAttribute('aria-expanded', String(open));
@@ -98,6 +134,9 @@
     $$('[data-en][data-zh]').forEach(el => { el.textContent = el.dataset[lang]; });
     $$('[data-en-aria][data-zh-aria]').forEach(el => {
       el.setAttribute('aria-label', chinese ? el.dataset.zhAria : el.dataset.enAria);
+    });
+    $$('[data-en-alt][data-zh-alt]').forEach(image => {
+      image.alt = chinese ? image.dataset.zhAlt : image.dataset.enAlt;
     });
     languageButton.textContent = chinese ? 'English' : '中文';
     languageButton.lang = chinese ? 'en' : 'zh-CN';
