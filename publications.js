@@ -49,6 +49,30 @@ window.publications = [
     }
   },
   {
+    "id": "spanlife",
+    "year": "2027",
+    "type": "conference",
+    "kind": {
+      "en": "ICSE · Software Engineering in Practice (SEIP)",
+      "zh": "ICSE · 软件工程实践（SEIP）"
+    },
+    "title": "SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services",
+    "authors": "Haoyi Zhang, Huaijin Ran, Xunzhu Tang",
+    "role": {
+      "en": "Second author",
+      "zh": "第二作者"
+    },
+    "venue": {
+      "en": "ICSE 2027 · Accepted",
+      "zh": "ICSE 2027 · 已录用"
+    },
+    "summary": {
+      "en": "SpanLife examines how long instrumentation should remain active in asynchronous Python services.",
+      "zh": "SpanLife 研究异步 Python 服务中插桩的有效时长。"
+    },
+    "links": []
+  },
+  {
     "id": "support-mdl",
     "year": "2027",
     "type": "conference",
@@ -99,8 +123,8 @@ window.publications = [
     },
     "authors": "Huaijin Ran, Haoyi Zhang",
     "venue": {
-      "en": "Neural Networks · Vol. 205, Part A, article 109361 · Published online 9 July 2026",
-      "zh": "Neural Networks · 第 205 卷 A 辑，文章 109361 · 2026 年 7 月 9 日在线发表"
+      "en": "Neural Networks · January 2027 issue · Vol. 205, Part A, article 109361 · Published online 9 July 2026",
+      "zh": "Neural Networks · 2027 年 1 月刊 · 第 205 卷 A 辑，文章号 109361 · 2026 年 7 月 9 日在线发表"
     },
     "links": [
       {
@@ -614,7 +638,7 @@ window.publications = [
   'use strict';
 
   window.selectedPublicationIds = [
-    'robust-path-certificates', 'credal-ratios', 'support-mdl', 'msesta', 'racecert', 'whowrotethispatch'
+    'robust-path-certificates', 'credal-ratios', 'spanlife', 'support-mdl', 'msesta', 'racecert', 'whowrotethispatch'
   ];
 
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -625,10 +649,50 @@ window.publications = [
     ? value[lang] ?? value.en ?? ''
     : value ?? '';
 
-  const authorsHTML = (authors) => String(authors).split(/(Huaijin Ran)/g)
-    .map((name) => name === 'Huaijin Ran'
-      ? `<strong>${escapeHTML(name)}</strong>`
-      : escapeHTML(name)).join('');
+  const authorsHTML = authors => authors.split(', ').map(name =>
+    name === 'Huaijin Ran' ? `<strong>${escapeHTML(name)}</strong>` : `<span>${escapeHTML(name)}</span>`
+  ).join(', ');
+
+  // Preserve the original venue and track fields. Use one short label for each
+  // type of output so a demo, poster or IVR paper is identifiable at a glance.
+  const badgeFormats = {
+    'AAAI · Main Technical Track': ['AAAI', 'Main Track', '主技术赛道'],
+    'ICSE · Software Engineering in Practice (SEIP)': ['ICSE', 'SEIP', 'SEIP'],
+    'EACL · Findings': ['EACL', 'Findings', 'Findings'],
+    'MobiCom · Demos': ['MobiCom', 'Demo', '演示'],
+    'SPLASH/ISSTA Poster': ['SPLASH/ISSTA', 'Poster', '海报'],
+    'FSE · IVR': ['FSE', 'IVR', 'IVR'],
+    'FSE · Posters Track': ['FSE', 'Poster', '海报'],
+    'ICSE poster': ['ICSE', 'Poster', '海报'],
+    'NDSS poster': ['NDSS', 'Poster', '海报']
+  };
+
+  function badgeText(item, lang) {
+    const format = badgeFormats[item.kind.en];
+    if (format) return format[0] + ' ' + item.year + ' · ' + format[lang === 'zh' ? 2 : 1];
+    if (item.type === 'preprint') {
+      const label = localize(item.kind, lang);
+      return item.venue.en.startsWith('arXiv:') ? 'arXiv ' + item.year + ' · ' + label : label + ' ' + item.year;
+    }
+    return localize(item.venue, lang).split(' · ')[0];
+  }
+
+  function venueHTML(item, lang) {
+    const venue = localize(item.venue, lang);
+    const kind = localize(item.kind, lang);
+    const [source, ...details] = venue.split(' · ');
+    const badge = badgeText(item, lang);
+    if (item.type === 'demo') {
+      details[0] = source;
+    } else if (source.includes(' Companion ') || item.type === 'preprint' || source.startsWith('NDSS Symposium ')) {
+      details.unshift(source);
+    }
+    const lines = details.map(text => `<span class="pub-venue">${escapeHTML(text)}</span>`).join('');
+    return `<div class="pub-index" title="${escapeHTML(kind)} — ${escapeHTML(venue)}">
+            <span class="pub-kind">${escapeHTML(badge)}</span>
+            ${lines}
+          </div>`;
+  }
 
   const safeHref = (href) => {
     try {
@@ -644,38 +708,46 @@ window.publications = [
     return items.map((item) => {
       const links = item.links.map((link) => {
         const href = safeHref(link.href);
-        return href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(localize(link.label, lang))}<span aria-hidden="true"> ↗</span></a>` : '';
+        return href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(localize(link.label, lang))} <span aria-hidden="true">↗</span></a>` : '';
       }).join('');
-      return `<li class="publication-item" id="work-${escapeHTML(item.id)}" tabindex="-1">
-        <span class="pub-index">${escapeHTML(item.year)}</span>
-        <article class="pub-content">
-          <div class="pub-meta"><span class="pub-kind">${escapeHTML(localize(item.kind, lang))}</span>${item.role ? `<span class="pub-role">${escapeHTML(localize(item.role, lang))}</span>` : ''}</div>
-          <h3>${escapeHTML(item.title)}</h3>
-          ${item.authors ? `<p class="pub-authors">${authorsHTML(item.authors)}</p>` : ''}
-          <p class="pub-venue">${escapeHTML(localize(item.venue, lang))}</p>
-          ${item.summary ? `<p class="pub-summary">${escapeHTML(localize(item.summary, lang))}</p>` : ''}
-          ${links ? `<div class="pub-links">${links}</div>` : ''}
-        </article>
-      </li>`;
-    }).join('');
+      const role = item.role ? `<span class="pub-role">${escapeHTML(localize(item.role, lang))}</span>` : '';
+      return `        <li class="publication-item" id="work-${escapeHTML(item.id)}" tabindex="-1">
+          ${venueHTML(item, lang)}
+          <article class="pub-content">
+            <h3 lang="en">${escapeHTML(item.title)}</h3>
+            <div class="pub-byline">${item.authors ? `<p class="pub-authors" lang="en">${authorsHTML(item.authors)}</p>` : ''}${role}</div>
+            ${item.summary ? `<p class="pub-summary">${escapeHTML(localize(item.summary, lang))}</p>` : ''}
+            ${links ? `<div class="pub-links">${links}</div>` : ''}
+          </article>
+        </li>`;
+    }).join('\n').replace(/^ +\n/gm, '');
   };
 
   window.renderPublications = (language = 'en', filter = 'selected', query = '') => {
     const lang = language === 'zh' ? 'zh' : 'en';
     const list = document.getElementById('publication-list');
     const count = document.getElementById('publication-count');
-    const needle = String(query).trim().toLocaleLowerCase();
+    const needle = String(query).trim().toLowerCase();
+    const terms = needle.split(/[\s·]+/).filter(Boolean);
     const source = filter === 'selected'
       ? window.selectedPublicationIds.map((id) => window.publications.find((item) => item.id === id)).filter(Boolean)
       : filter === 'all'
         ? window.publications
         : window.publications.filter((item) => item.type === filter);
-    const shown = source.filter((item) => !needle || [
-      item.title, item.authors, item.year, item.kind.en, item.kind.zh, item.role?.en, item.role?.zh,
-      item.venue.en, item.venue.zh, item.summary?.en, item.summary?.zh
-    ].join(' ').toLocaleLowerCase().includes(needle));
+    // A short badge such as “FSE 2026” should find “ACM FSE Companion 2026”.
+    const shown = !needle ? source : source.filter(item => {
+      const text = [
+        item.title, item.authors, item.year, item.kind.en, item.kind.zh, item.role?.en, item.role?.zh,
+        badgeText(item, 'en'), badgeText(item, 'zh'),
+        item.venue.en, item.venue.zh, item.summary?.en, item.summary?.zh
+      ].join(' ').toLowerCase();
+      return terms.every(term => text.includes(term));
+    });
 
     if (count) {
+      const showCount = Boolean(needle) || !['selected', 'all'].includes(filter);
+      count.classList.toggle('sr-only', !showCount);
+      count.classList.toggle('result-count', showCount);
       count.textContent = lang === 'zh'
         ? `${shown.length} 项成果`
         : `${shown.length} ${shown.length === 1 ? 'work' : 'works'} shown`;

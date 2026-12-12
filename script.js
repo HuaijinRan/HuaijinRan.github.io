@@ -6,87 +6,124 @@
   const languageButton = $('#language-toggle');
   const menuButton = $('#menu-toggle');
   const nav = $('#site-nav');
-  const tabs = $$('.research-tabs [data-topic]');
   const search = $('#publication-search');
-  const allWorkButton = $('#all-work');
+  const clearSearch = $('#clear-search');
+  const typeSelect = $('#publication-type');
   const copyButton = $('#copy-email');
-  const topics = {
-    analysis: {
-      en: ['When is a path guaranteed to win?', 'I study how to certify a route’s cost or the order of two arrivals when measurements are uncertain.'],
-      zh: ['什么条件下能保证一条路径胜出？', '当测量存在不确定性时，我研究怎样验证一条路径的成本，或判断两条路径的到达先后。'],
-      works: [
-        ['robust-path-certificates', 'Robust path certificates', '路径鲁棒性证书'],
-        ['racecert', 'RaceCert', 'RaceCert']
-      ]
-    },
-    security: {
-      en: ['What can code tell us about security and privacy?', 'I use static analysis to infer how smart contracts behave and annotated Android code to evaluate tools that detect privacy violations.'],
-      zh: ['从代码中能看出哪些安全与隐私问题？', '我用静态分析推断智能合约的行为，也用经过标注的 Android 代码评估工具识别隐私违规的能力。'],
-      works: [
-        ['spectra-ndss', 'SPECTRA', 'SPECTRA'],
-        ['gdprbench', 'GDPR-Bench-Android', 'GDPR-Bench-Android']
-      ]
-    },
-    ai: {
-      en: ['How can we trace the origin of an AI-generated patch?', 'I study what a patch’s behavior reveals about its origin and how much evidence a code watermark can provide.'],
-      zh: ['怎样追溯 AI 生成的补丁？', '我研究能否通过补丁的行为追溯其来源，以及代码水印能为来源判断提供多少证据。'],
-      works: [
-        ['whowrotethispatch', 'Who Wrote This Patch?', 'Who Wrote This Patch?'],
-        ['watermarkparadox', 'The Watermark Paradox', 'The Watermark Paradox']
-      ]
-    }
-  };
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const filters = $('.filters');
+  const filterButtons = $$('[data-filter]');
 
   let lang = 'en';
-  let topic = 'analysis';
   let filter = 'selected';
   let copyTimer;
   try { if (localStorage.getItem('language') === 'zh') lang = 'zh'; } catch {}
 
   function renderWorks() {
+    clearSearch.hidden = !search.value;
     window.renderPublications(lang, filter, search.value);
   }
+  clearSearch.addEventListener('click', () => {
+    search.value = '';
+    renderWorks();
+    search.focus({ preventScroll: true });
+  });
 
-  function selectTopic(next) {
-    topic = next;
-    const data = topics[topic];
-    const [title, description] = data[lang];
-    $('#topic-title').textContent = title;
-    $('#topic-description').textContent = description;
-    $('.research-stage').dataset.active = topic;
-    tabs.forEach(button => {
-      const active = button.dataset.topic === topic;
-      button.setAttribute('aria-selected', String(active));
-      button.tabIndex = active ? 0 : -1;
-      if (active) $('#research-panel').setAttribute('aria-labelledby', button.id);
-    });
-    const links = data.works.map(([id, en, zh]) => {
-      const work = window.publications.find(item => item.id === id);
-      const link = document.createElement('a');
-      link.className = 'topic-work-link';
-      link.href = '#work-' + id;
-      link.dataset.work = id;
-      link.title = work.title;
-      const name = document.createElement('span');
-      name.className = 'topic-work-title';
-      name.textContent = lang === 'zh' ? zh : en;
-      const kind = document.createElement('span');
-      kind.className = 'topic-work-kind';
-      kind.textContent = work.kind[lang] + ' ';
-      const arrow = document.createElement('span');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '↗';
-      kind.append(arrow);
-      link.append(name, kind);
-      return link;
-    });
-    $('#topic-works').replaceChildren(...links);
-  }
-
+  // The three research directions and their links are also available without JS.
+  $$('a[data-work]').forEach(link => {
+    const work = window.publications.find(item => item.id === link.dataset.work);
+    if (work) link.title = work.title;
+  });
 
   const certificateDialog = $('#certificate-dialog');
   const certificateImage = $('#certificate-image');
   let activeCertificate;
+
+  // Only fetch a small image after a deliberate hover or keyboard focus.
+  const preview = $('.certificate-preview');
+  const canHover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  let previewRow, previewTimer, dismissedRow;
+  function dismissPreview() {
+    if (!previewRow) return;
+    clearTimeout(previewTimer);
+    previewRow?.classList.remove('previewing');
+    previewRow = null;
+    preview.classList.remove('visible');
+  }
+
+  function requestPreview(row) {
+    if (row === previewRow || row === dismissedRow || certificateDialog.open || activeCertificate) return;
+    dismissPreview();
+    previewRow = row;
+    previewTimer = setTimeout(async () => {
+      const link = row.querySelector('.certificate-action');
+      const img = new Image();
+      img.alt = '';
+      img.src = link.href.replace(/\.webp$/, '-thumb.webp');
+      try { await img.decode(); } catch { return; }
+      if (previewRow !== row || certificateDialog.open) return;
+
+      // Use the white space next to the button when available. On narrower screens
+      // open above or below the current row, clear of the sticky navigation.
+      const rect = row.getBoundingClientRect();
+      const action = link.getBoundingClientRect();
+      const copy = row.querySelector('.honor-copy').getBoundingClientRect();
+      const top = $('.site-header').getBoundingClientRect().bottom;
+      const gap = 12;
+      const side = action.left - copy.right > 216;
+      const above = rect.top - top;
+      const below = window.innerHeight - rect.bottom;
+      const up = above > below;
+      const right = action.left - rect.left > 300 ? action.left - 20 : rect.right;
+      const frame = 14; // two 6px mats and two 1px borders
+      const space = side ? window.innerHeight - top : Math.max(above, below);
+      const maxHeight = Math.min(270, space - 2 * gap - frame);
+      const maxWidth = side ? Math.min(254, right - copy.right - gap - frame)
+        : Math.min(280, right - rect.left - frame);
+      if (maxHeight < 90 || maxWidth < 100) return;
+      const scale = Math.min(maxWidth / img.naturalWidth, maxHeight / img.naturalHeight);
+      const width = Math.round(img.naturalWidth * scale) + frame;
+      const height = Math.round(img.naturalHeight * scale) + frame;
+      preview.style.width = width + 'px';
+      preview.style.left = right - width + 'px';
+      const middle = (action.top + action.bottom - height) / 2;
+      const aligned = Math.min(window.innerHeight - height - gap, Math.max(top + gap, middle));
+      preview.style.top = (side ? aligned : up ? rect.top - height - gap : rect.bottom + gap) + 'px';
+      preview.style.setProperty('--origin', side ? 'right center' : up ? '80% bottom' : '80% top');
+      preview.replaceChildren(img);
+      row.classList.add('previewing');
+      preview.classList.add('visible');
+    }, 145);
+  }
+
+  $$('.honor').forEach(row => {
+    const link = row.querySelector('.certificate-action');
+    // Use actual movement so scrolling a row under a stationary mouse won't pop it open.
+    row.addEventListener('pointermove', event => {
+      if (canHover.matches && event.pointerType !== 'touch' && !event.buttons) requestPreview(row);
+    });
+    function leaveRow() {
+      if (previewRow === row) dismissPreview();
+      if (dismissedRow === row) dismissedRow = null;
+    }
+    row.addEventListener('pointerleave', leaveRow);
+    link.addEventListener('focus', () => {
+      if (activeCertificate || certificateDialog.open) return;
+      if (link.matches(':focus-visible')) requestAnimationFrame(() => {
+        if (document.activeElement === link) requestPreview(row);
+      });
+    });
+    link.addEventListener('blur', leaveRow);
+  });
+  window.addEventListener('scroll', dismissPreview, { passive: true });
+  window.addEventListener('resize', dismissPreview);
+  window.addEventListener('blur', dismissPreview);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && previewRow) {
+      dismissedRow = previewRow;
+      dismissPreview();
+    }
+  });
   function updateCertificate(link) {
     const title = lang === 'zh' ? link.dataset.titleZh : link.dataset.certificate;
     $('#certificate-title').textContent = title;
@@ -101,6 +138,7 @@
       link.addEventListener('click', event => {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        dismissPreview();
         activeCertificate = link;
         updateCertificate(link);
         certificateDialog.showModal();
@@ -128,6 +166,7 @@
   }
 
   function applyLanguage() {
+    dismissPreview();
     const chinese = lang === 'zh';
     document.documentElement.lang = chinese ? 'zh-CN' : 'en';
     document.title = chinese ? '冉怀瑾 | 计算机科学研究' : 'Huaijin Ran | Computer Science Research';
@@ -143,18 +182,42 @@
     languageButton.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
     search.placeholder = chinese ? '搜索研究成果' : 'Search publications';
     search.setAttribute('aria-label', search.placeholder);
-    nav.setAttribute('aria-label', chinese ? '主导航' : 'Main navigation');
+    const total = window.publications.length;
+    const selected = window.selectedPublicationIds.length;
+    $('#selected-label').textContent = chinese
+      ? `精选（${selected}/${total}）`
+      : `Selected (${selected} of ${total})`;
     clearTimeout(copyTimer);
     $('#copy-status').textContent = '';
     setMenu(false);
-    selectTopic(topic);
     renderWorks();
   }
 
+  // Match the nearest row across translations, including newly rendered publications.
+  function readingPosition() {
+    if (window.scrollY === 0) return () => {};
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      return () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    }
+    const top = $('.site-header').getBoundingClientRect().bottom;
+    const candidates = $$('.hero, .updates, #publications, .publication-item, #research, .topic, #journey, .timeline article, #activities, .activities figure, #recognition, .honor, #contact');
+    const nearest = candidates.reduce((best, el) => {
+      const y = el.getBoundingClientRect().top;
+      return Math.abs(y - top) < Math.abs(best.y - top) ? { el, y } : best;
+    }, { y: Infinity });
+    return () => {
+      const row = nearest.el.isConnected ? nearest.el : document.getElementById(nearest.el.id);
+      if (row) window.scrollBy({ top: row.getBoundingClientRect().top - nearest.y, behavior: 'instant' });
+    };
+  }
+
   languageButton.addEventListener('click', () => {
+    const restorePosition = readingPosition();
     lang = lang === 'en' ? 'zh' : 'en';
     try { localStorage.setItem('language', lang); } catch {}
     applyLanguage();
+    measureFilters();
+    restorePosition();
   });
   menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
@@ -164,45 +227,170 @@
   document.addEventListener('click', event => {
     if (nav.classList.contains('open') && !event.target.closest('.site-header')) setMenu(false);
   });
-  matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
-
-  tabs.forEach(button => button.addEventListener('click', () => selectTopic(button.dataset.topic)));
-  $('.research-tabs').setAttribute('aria-orientation', 'horizontal');
-  $('.research-tabs').addEventListener('keydown', event => {
-    const current = tabs.indexOf(event.target);
-    if (current < 0) return;
-    let next;
-    switch (event.key) {
-      case 'Home': next = 0; break;
-      case 'End': next = tabs.length - 1; break;
-      case 'ArrowLeft': next = (current + tabs.length - 1) % tabs.length; break;
-      case 'ArrowRight': next = (current + 1) % tabs.length; break;
-      default: return;
-    }
-    event.preventDefault();
-    selectTopic(tabs[next].dataset.topic);
-    tabs[next].focus();
+  // Follow visual order when the links move below the mobile menu toggle.
+  const compactHeader = matchMedia('(max-width: 760px)');
+  const headerActions = $('.header-actions');
+  function orderNavigation() {
+    setMenu(false);
+    if (compactHeader.matches) headerActions.after(nav);
+    else headerActions.before(nav);
+  }
+  orderNavigation();
+  compactHeader.addEventListener('change', orderNavigation);
+  $('.site-header').addEventListener('focusout', event => {
+    if (nav.classList.contains('open') && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
   });
 
-  function setFilter(next) {
-    filter = next;
-    $$('[data-filter]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-    });
-    allWorkButton.hidden = filter !== 'selected';
-    renderWorks();
+  // The lens and its ink move in opposite directions, so the labels never slide.
+  const glass = $('.filter-glass');
+  const ink = $('.filter-ink');
+  const controls = [...filterButtons, typeSelect.parentElement];
+  const labels = controls.map(() => ink.appendChild(document.createElement('span')));
+  labels.at(-1).className = 'type-label';
+  let slots, trackWidth, lens, lensFrame, drag;
+
+  function paintLens(box) {
+    lens = box;
+    glass.style.transform = `translate(${box.x}px, ${box.y}px)`;
+    glass.style.width = box.w + 'px';
+    glass.style.height = box.h + 'px';
+    glass.style.setProperty('--glint', (15 + 70 * (box.x + box.w / 2) / trackWidth) + '%');
+    ink.style.transform = `translate(${-box.x}px, ${-box.y}px)`;
   }
 
-  $$('[data-filter]').forEach(button => {
-    button.addEventListener('click', () => setFilter(button.dataset.filter));
+  function positionLens(animate) {
+    cancelAnimationFrame(lensFrame);
+    const index = filterButtons.findIndex(button => button.dataset.filter === filter);
+    const target = slots[index].w ? slots[index] : slots.at(-1);
+    labels.at(-1).dataset.label = typeSelect.selectedOptions[0].textContent;
+    const from = lens;
+    if (!animate || reduceMotion.matches || !from || from.y !== target.y || from === target) {
+      paintLens(target);
+      return;
+    }
+    // Restart at the current geometry, even if another click interrupts the glide.
+    const distance = Math.abs(target.x - from.x);
+    const duration = Math.min(385, 260 + distance * .22);
+    const start = performance.now();
+    function glide(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      if (t === 1 || reduceMotion.matches) return paintLens(target);
+      const progress = 1 - (1 - t) ** 3 * (1 + 1.6 * t);
+      const stretch = Math.min(distance * .27, 48) * Math.sin(Math.PI * t) * (1 - t);
+      const w = from.w + (target.w - from.w) * progress + stretch;
+      const x = from.x + (target.x - from.x) * progress - stretch / 2;
+      paintLens({ x, y: target.y, w, h: target.h });
+      lensFrame = requestAnimationFrame(glide);
+    }
+    lensFrame = requestAnimationFrame(glide);
+  }
+
+  function measureFilters() {
+    if (drag) {
+      drag = null;
+      filters.classList.remove('dragging');
+    }
+    const group = filters.getBoundingClientRect();
+    trackWidth = group.width || 1;
+    slots = controls.map(control => {
+      const r = control.getBoundingClientRect();
+      return { x: r.left - group.left, y: r.top - group.top, w: r.width, h: r.height };
+    });
+    slots.forEach(({x, y, w, h}, i) => {
+      const label = labels[i];
+      label.hidden = !w;
+      if (!w) return;
+      if (filterButtons[i]) label.dataset.label = filterButtons[i].textContent;
+      Object.assign(label.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    });
+    positionLens(false);
+    filters.classList.add('has-glass');
+  }
+
+  function setFilter(next, interactive = false) {
+    const changed = filter !== next;
+    filter = next;
+    typeSelect.value = (filter === 'selected' || filter === 'all') ? '' : filter;
+    typeSelect.parentElement.classList.toggle('active', Boolean(typeSelect.value));
+    filterButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+    });
+    positionLens(interactive);
+    renderWorks();
+    if (interactive && changed && !reduceMotion.matches) {
+      $$('.publication-list > li:nth-child(-n + 3)').forEach((row, i) => {
+        row.animate?.([{ opacity: .55, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 195, delay: 20 * i, easing: 'ease-out', fill: 'backwards' });
+      });
+    }
+  }
+
+  function selectButton(button) {
+    if (button.dataset.filter === 'selected') search.value = '';
+    setFilter(button.dataset.filter, true);
+  }
+
+  // A horizontal drag previews the destination. Commit once on release so the
+  // paper list stays still during the gesture. Native scrolling wins vertically.
+  filters.addEventListener('pointerdown', event => {
+    const button = event.target.closest('button');
+    if (!button || !event.isPrimary || event.button !== 0) return;
+    const row = slots[filterButtons.indexOf(button)].y;
+    const choices = slots.slice(0, -1).filter(box => box.w && box.y === row);
+    button.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, start: event.clientX, left: filters.getBoundingClientRect().left, choices };
   });
+  filters.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId || !event.buttons) return;
+    if (!drag.moved) {
+      if (Math.abs(event.clientX - drag.start) < 6) return;
+      filters.classList.add('dragging');
+      drag.moved = true;
+      cancelAnimationFrame(lensFrame);
+    }
+    const x = event.clientX - drag.left;
+    const center = box => box.x + box.w / 2;
+    const left = drag.choices.findLast(box => center(box) <= x) || drag.choices[0];
+    const right = drag.choices.find(box => center(box) >= x) || drag.choices.at(-1);
+    const t = left === right ? 0 : (x - center(left)) / (center(right) - center(left));
+    drag.target = filterButtons[slots.indexOf(t < .5 ? left : right)];
+    if (reduceMotion.matches) return;
+    const bulge = 12 * Math.sin(Math.PI * t);
+    paintLens({ x: left.x + (right.x - left.x) * t - bulge / 2, y: left.y,
+      w: left.w + (right.w - left.w) * t + bulge, h: left.h });
+  });
+  function finishDrag(event) {
+    if (drag?.id !== event.pointerId) return;
+    filters.classList.remove('dragging');
+    if (drag.moved && event.type === 'pointerup') {
+      drag.target.focus({ preventScroll: true });
+      selectButton(drag.target);
+    } else if (drag.moved) positionLens(true);
+    // The click generated after pointerup belongs to the captured start button.
+    const finished = drag;
+    setTimeout(() => { if (drag === finished) drag = null; }, 0);
+  }
+  filters.addEventListener('pointerup', finishDrag);
+  filters.addEventListener('pointercancel', finishDrag);
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', event => {
+      if (!event.detail || !drag?.moved) selectButton(button);
+    });
+    button.addEventListener('keydown', event => {
+      const visible = filterButtons.filter(b => b.offsetWidth);
+      const i = visible.indexOf(button);
+      const next = { ArrowLeft: i - 1, ArrowRight: (i + 1) % visible.length, Home: 0, End: -1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      visible.at(next).focus({ preventScroll: true });
+      selectButton(visible.at(next));
+    });
+  });
+  typeSelect.addEventListener('change', () => setFilter(typeSelect.value || 'all', true));
   search.addEventListener('input', () => {
     if (search.value.trim() && filter === 'selected') setFilter('all');
     else renderWorks();
-  });
-  allWorkButton.addEventListener('click', () => {
-    setFilter('all');
-    $('[data-filter="all"]').focus();
   });
 
   function revealWork(hash) {
@@ -275,6 +463,14 @@
 
   applyLanguage();
   document.documentElement.classList.add('js');
+  measureFilters();
+  if ('ResizeObserver' in window) {
+    const sizes = new ResizeObserver(measureFilters);
+    [filters, ...controls].forEach(control => sizes.observe(control));
+  } else {
+    window.addEventListener('resize', measureFilters);
+    document.fonts?.ready.then(measureFilters);
+  }
   scheduleNavUpdate();
   revealWork(location.hash);
 })();
