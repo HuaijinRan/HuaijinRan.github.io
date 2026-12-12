@@ -61,24 +61,16 @@ main[id], main > [id] { scroll-margin-top: var(--header-offset); }
 body, h1, h2, h3, p, figure, ol { margin: 0; }
 h1, h2, h3 { overflow-wrap: break-word; text-wrap: balance; }
 p { text-wrap: pretty; }
-:where(a:not(.brand) > span[aria-hidden], .file-type span) {
-  font: 500 1em/1 var(--sans);
-  display: inline-block;
+/* Draw the link icons directly so a platform emoji glyph cannot cover the strokes. */
+.link-arrow {
+  display: block;
   flex: none;
-}
-/* Keep the arrow characters as a fallback, with the same stroke in either language. */
-@supports (mask-image: none) {
-  @media (forced-colors: none) {
-    a { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4 3h9v9' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-    a[href^="#"], a[download] { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v12m-5-5 5 5 5-5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-    :where(a:not(.brand) > span[aria-hidden], .file-type span) {
-      width: 1em;
-      height: 1em;
-      overflow: hidden;
-      background: currentColor;
-      mask: var(--arrow) center / contain no-repeat;
-    }
-  }
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -187,7 +179,7 @@ h1 { font-size: clamp(3.65rem, 6.55vw, 6rem); letter-spacing: -.032em; line-heig
 .update-entry h3 > span:first-child { color: #e4c783; }
 .update-links { display: flex; flex-wrap: wrap; gap: .1rem 1rem; }
 .update-links a { font-size: var(--text-label); color: #dde6da; padding-block: .17rem; }
-.update-links a > span[aria-hidden] { color: #d9be81; }
+.update-links .link-arrow { color: #d9be81; }
 @media (min-width: 761px) and (max-width: 1130px) {
   .updates-inner { grid-template-columns: 1.65fr .75fr 1.1fr; gap: .6rem var(--column-gap); padding-block: 1rem; align-items: start; }
   .updates h2 { grid-column: 1 / -1; }
@@ -454,7 +446,7 @@ h2 { font-size: clamp(2.25rem, 3.8vw, 3.5rem); line-height: 1.13; letter-spacing
 .contact-grid { display: grid; grid-template-columns: var(--split-columns); gap: var(--split-gap); align-items: center; }
 .contact-note { margin-top: .7rem; font-size: var(--text-body); max-width: 34rem; color: #d6e1d7; text-wrap: balance; }
 .contact-details { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
-.email-link span { font-size: .64em; color: var(--accent); }
+.email-link .link-arrow { font-size: .64em; color: var(--accent); }
 .email-link { font-size: clamp(1.33rem, 2.46vw, 2.2rem); letter-spacing: -.02em; overflow-wrap: anywhere; }
 #copy-email {
   color: var(--white);
@@ -674,8 +666,8 @@ html:lang(zh) .timeline .detail { text-wrap: balance; }
 }
 /* Movement is opt-in. No entrance effects on the page or on search keystrokes. */
 @media (prefers-reduced-motion: no-preference) {
-  #site-nav a::after, #menu-toggle span, .button span[aria-hidden],
-  .update-links a span[aria-hidden], .certificate-action span[aria-hidden] {
+  #site-nav a::after, #menu-toggle span, .button .link-arrow,
+  .update-links .link-arrow, .certificate-action .link-arrow {
     transition: transform 200ms var(--ease-out);
   }
   .button, .certificate-action, #copy-email, #clear-search, #certificate-close, .filters button, .type-filter {
@@ -692,8 +684,8 @@ html:lang(zh) .timeline .detail { text-wrap: balance; }
   #certificate-dialog[open] { animation: open-certificate 215ms var(--ease-out); }
   #certificate-dialog[open]::backdrop { animation: dim-page 175ms ease-out; }
   @media (hover: hover) {
-    .button:hover span[aria-hidden], .update-links a:hover span[aria-hidden] { transform: translateY(2px); }
-    .certificate-action:hover span[aria-hidden] { transform: translate(1.5px,-1.5px); }
+    .button:hover .link-arrow, .update-links a:hover .link-arrow { transform: translateY(2px); }
+    .certificate-action:hover .link-arrow { transform: translate(1.5px,-1.5px); }
   }
 }
 @keyframes open-certificate {

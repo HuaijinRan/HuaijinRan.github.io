@@ -708,7 +708,7 @@ window.publications = [
     return items.map((item) => {
       const links = item.links.map((link) => {
         const href = safeHref(link.href);
-        return href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(localize(link.label, lang))} <span aria-hidden="true">↗</span></a>` : '';
+        return href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(localize(link.label, lang))} <svg class="link-arrow" width="1em" height="1em" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9"/></svg></a>` : '';
       }).join('');
       const role = item.role ? `<span class="pub-role">${escapeHTML(localize(item.role, lang))}</span>` : '';
       return `        <li class="publication-item" id="work-${escapeHTML(item.id)}" tabindex="-1">
